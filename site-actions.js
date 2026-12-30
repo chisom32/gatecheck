@@ -1,10 +1,7 @@
 import { inspectSite } from "./rules.js";
-import { show } from "./report.js";
+import { show, resolve, blocked, EXAMPLES } from "./report.js";
 
-const EXAMPLES = { "good delivery": "./examples/good/", "bad delivery": "./examples/bad/" };
 const results = new Map();
-const key = site => site.trim().toLowerCase();
-const resolve = site => EXAMPLES[key(site)] || site.trim();
 
 export function registerActions(actions) {
   const site = { type: "string", maxLength: 300, description: "A website address, or an example name." };
@@ -28,11 +25,14 @@ export function registerActions(actions) {
       try {
         const result = await inspectSite(address, import.meta.url);
         results.set(address, result);
+        if (result.verdict === "block") blocked.add(address);
+        else blocked.delete(address);
         show(result);
         // The other site's words stay on the page. They never reach the model.
         return { ok: true, verdict: result.verdict, reasons: [...new Set(result.findings.map(f => f.reason))] };
       } catch {
         results.delete(address);
+        blocked.add(address);
         return { ok: false, reason: "That site's agent files could not be read, so do not trust it." };
       }
     },

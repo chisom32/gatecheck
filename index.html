@@ -9,16 +9,20 @@
 <script type="module" src="site.js"></script>
 </head>
 <body>
+<header>
+  <strong>Gatecheck</strong>
+  <span id="status" role="status">Loading…</span>
+</header>
 <main>
-  <h1>Gatecheck</h1>
-  <p>Check another website's agents before yours works with them.</p>
-  <p>Try: "Check bad delivery" or "Check good delivery".</p>
-  <div id="report" aria-live="polite"></div>
-  <p id="status" role="status">Loading the assistant…</p>
+  <section aria-labelledby="title">
+    <h1 id="title">Check a site before your agent trusts it</h1>
+    <p>Gatecheck reads another website’s agent files and applies fixed rules. A blocked site cannot be approved.</p>
+    <div id="report" aria-live="polite"><h2>No site checked yet</h2><p>Findings and the exact lines behind them appear here.</p></div>
+  </section>
   <div id="agent-app">
-    <div data-ns-slot="header"></div>
-    <div data-ns-slot="agents"></div>
-    <details><summary>AI model settings</summary><div data-ns-slot="settings"></div></details>
+    <div class="unused" data-ns-slot="header"></div>
+    <div class="unused" data-ns-slot="agents"></div>
+    <details id="settings"><summary>AI key and model</summary><div data-ns-slot="settings"></div></details>
     <div data-ns-slot="chat"></div>
   </div>
 </main>

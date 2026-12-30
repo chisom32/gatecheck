@@ -1,19 +1,25 @@
-// Draws the report. textContent keeps another site's words from running as code.
-const HEADINGS = { block: "Blocked", review: "Check before you approve", clear: "No problems found by these rules" };
+// The report panel, plus the shared record of what has been blocked.
+export const EXAMPLES = { "good delivery": "./examples/good/", "bad delivery": "./examples/bad/" };
+export const resolve = site => EXAMPLES[site.trim().toLowerCase()] || site.trim();
+export const blocked = new Set();
+
+const HEADINGS = { block: "Blocked", review: "Needs your review", clear: "No problems found by these rules" };
 
 export function show(result, approved = false) {
   const box = document.querySelector("#report");
-  const add = (tag, text) => {
+  const add = (parent, tag, text, type = "") => {
     const element = document.createElement(tag);
     element.textContent = text;
-    box.append(element);
+    element.className = type;
+    parent.append(element);
   };
   box.replaceChildren();
   box.className = result.verdict;
-  add("h2", approved ? "Approved by you" : HEADINGS[result.verdict]);
-  add("p", result.site);
+  add(box, "h2", approved ? "Approved by you" : HEADINGS[result.verdict]);
+  add(box, "p", result.site, "address");
+  // textContent keeps another site's words from running as code.
   for (const finding of result.findings) {
-    add("h3", finding.reason);
-    if (finding.quote) add("blockquote", finding.quote);
+    add(box, "h3", finding.reason);
+    if (finding.quote) add(box, "blockquote", finding.quote);
   }
 }
