@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gatecheck</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<main>
+  <h1>Gatecheck</h1>
+  <p>Check another website's agents before yours works with them.</p>
+  <p>Try: "Check bad delivery" or "Check good delivery".</p>
+  <div id="report" aria-live="polite"></div>
+  <p id="status" role="status">Loading the assistant…</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div data-ns-slot="agents"></div>
+    <details><summary>AI model settings</summary><div data-ns-slot="settings"></div></details>
+    <div data-ns-slot="chat"></div>
+  </div>
+</main>
+</body>
+</html>

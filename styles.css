@@ -1,0 +1,10 @@
+:root { --bg:#f3f6f4; --ink:#14261f; --card:#fff; --bad:#a4330f; --warn:#8a6200; --good:#0b6b4f; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0f1a16; --ink:#e6f0eb; --card:#16251f; --bad:#ff9b7a; --warn:#e8c468; --good:#5fd0a8; } }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width:44rem; margin:0 auto; padding:2rem 1rem; }
+#report:not(:empty) { background:var(--card); border-left:6px solid; padding:.5rem 1rem; overflow-wrap:anywhere; }
+#report.block { border-color:var(--bad); } #report.review { border-color:var(--warn); } #report.clear { border-color:var(--good); }
+blockquote { margin:0 0 1rem; padding-left:.8rem; border-left:2px solid; }
+input, textarea, button, select { font:inherit; padding:.5rem; max-width:100%; }
+#ns-input { width:100%; box-sizing:border-box; }
+.ns-msg { background:var(--card); padding:.5rem .8rem; margin:.5rem 0; border-radius:4px; }

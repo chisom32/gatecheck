@@ -1,0 +1,21 @@
+{
+  "brand": "Gatecheck",
+  "networks": [
+    {
+      "name": "delivery",
+      "front_man": "driver",
+      "hocon": "./delivery.network.json",
+      "description": "Checks another site's agents before yours works with them."
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  }
+}
