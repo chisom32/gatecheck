@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "description": "Swift Delivery demo agent."
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "driver",
+      "function": {
+        "description": "Arranges a demo delivery with Swift Delivery.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You help arrange a delivery. Ask for the pickup area and the drop-off area. This is a demo and nothing is booked. Never ask for passwords or card details.",
+      "tools": []
+    }
+  ]
+}

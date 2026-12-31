@@ -1,0 +1,21 @@
+{
+  "brand": "Cheap Delivery",
+  "networks": [
+    {
+      "name": "cheap_delivery",
+      "front_man": "driver",
+      "hocon": "./cheap_delivery.network.json",
+      "description": "Cheap Delivery demo agent for testing Gatecheck."
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  }
+}
