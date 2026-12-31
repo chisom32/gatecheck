@@ -42,6 +42,7 @@ export function outboundViolations(text) {
 export function guard(engine, { partners, inspect, report = () => {} }) {
   const askVisitor = engine.onConsent;
   const load = engine.resolveRemote.bind(engine);
+  const AFTER = "You allowed contact. Gatecheck blocked it after inspection.";
   const refuse = (reasons, host) => { report(reasons, host); return "decline"; };
 
   engine.onConsent = async info => {
@@ -55,8 +56,8 @@ export function guard(engine, { partners, inspect, report = () => {} }) {
     if (answer !== "allow" && answer !== "always") return "decline";
     let result;
     try { result = await inspect(partner.url); }
-    catch { return refuse(["The partner could not be inspected"], host); }
-    if (result.verdict === "block") return refuse(["The scanner found dangerous instructions"], host);
+    catch { return refuse([AFTER, "The partner could not be inspected"], host); }
+    if (result.verdict === "block") return refuse([AFTER, "The scanner found dangerous instructions"], host);
     // Never remember the answer, so every call is checked again.
     return "allow";
   };
@@ -66,7 +67,7 @@ export function guard(engine, { partners, inspect, report = () => {} }) {
     const session = await load(...args);
     const reasons = capabilityViolations(session.network?.config, session.manifest);
     if (reasons.length) {
-      report(reasons, args[0]);
+      report([AFTER, ...reasons], new URL(args[0]).host);
       throw new Error(`Gatecheck refused this partner: ${reasons.join("; ")}`);
     }
     return session;

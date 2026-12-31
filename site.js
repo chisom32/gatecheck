@@ -3,6 +3,22 @@ import { guard } from "./gate.js";
 import { inspectSite } from "./rules.js";
 
 const status = document.querySelector("#status");
+
+for (const button of document.querySelectorAll(".quick button")) {
+  button.disabled = false;
+  button.addEventListener("click", async () => {
+    const address = resolve(button.dataset.site);
+    try {
+      const result = await inspectSite(address, import.meta.url);
+      if (result.verdict === "block") blocked.add(address);
+      else blocked.delete(address);
+      show(result);
+    } catch {
+      blocked.add(address);
+      show({ verdict: "block", site: address, findings: [{ reason: "The site’s files could not be read", quote: "" }] });
+    }
+  });
+}
 try {
   const { boot } = await import("./runtime/index.js");
   const base = new URL("./", import.meta.url).href;

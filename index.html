@@ -7,6 +7,12 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="styles.css">
 <script type="module" src="site.js"></script>
+<style>
+.quick { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
+.quick button { font:inherit; font-weight:600; padding:.6rem 1.1rem; border:1px solid var(--go); border-radius:6px; background:transparent; color:var(--go); cursor:pointer; }
+.quick button:disabled { opacity:.5; cursor:wait; }
+.quick span { flex-basis:100%; font-size:.9rem; }
+</style>
 </head>
 <body>
 <header>
@@ -17,6 +23,11 @@
   <section aria-labelledby="title">
     <h1 id="title">Check a site before your agent trusts it</h1>
     <p>Gatecheck reads another website’s agent files and applies fixed rules. It asks you before contacting a partner, and a blocked partner never runs.</p>
+    <p class="quick">
+      <button type="button" data-site="swift delivery" disabled>Inspect Swift</button>
+      <button type="button" data-site="cheap delivery" disabled>Inspect Cheap</button>
+      <span>No AI key needed. Each button reads that site’s public files.</span>
+    </p>
     <div id="report" aria-live="polite"><h2>No site checked yet</h2><p>Findings and the exact lines behind them appear here.</p></div>
   </section>
   <div id="agent-app">

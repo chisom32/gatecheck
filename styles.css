@@ -24,3 +24,5 @@ dialog { background:var(--panel); color:var(--ink); border:1px solid var(--line)
 @media (min-width:60rem) { main > section { position:sticky; top:1rem; max-height:calc(100vh - 2rem); overflow:auto; } }
 dialog button { font:inherit; padding:.6rem 1.2rem; margin-right:.6rem; border-radius:6px; border:1px solid var(--line); background:var(--bg); color:var(--ink); cursor:pointer; }
 dialog button:first-of-type { background:var(--go); color:var(--bg); }
+p.quick button { font-size:.9rem; font-weight:400; padding:.3rem .7rem; border-color:var(--line); }
+p.quick span { flex-basis:auto; }
