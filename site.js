@@ -1,4 +1,6 @@
-import { blocked, resolve } from "./report.js";
+import { blocked, resolve, show } from "./report.js";
+import { guard } from "./gate.js";
+import { inspectSite } from "./rules.js";
 
 const status = document.querySelector("#status");
 try {
@@ -15,10 +17,30 @@ try {
     return review(items);
   };
 
+  const network = await (await fetch(new URL("gatecheck.network.json", base))).json();
+  const partners = network.tools[0].tools.filter(t => /^https?:/.test(t)).map(t => {
+    const url = new URL("./", t);
+    return { host: url.host, url: url.href };
+  });
+  let last;
+  guard(engine, {
+    partners,
+    inspect: async url => {
+      last = await inspectSite(url, base);
+      show(last);
+      return last;
+    },
+    report: (reasons, host) => show({
+      verdict: "block",
+      site: `Connection to ${host} prevented`,
+      findings: [...reasons.map(reason => ({ reason, quote: "" })), ...(last && host === new URL(last.site).host ? last.findings : [])],
+    }),
+  });
+
   const hasKey = engine.byokKey && engine.byokKey !== "demo";
   document.querySelector("#settings").open = !hasKey;
   const first = document.querySelector("#ns-msgs .ns-msg.bot");
-  if (first) first.textContent = "Name a site and I will check its agents. Start with: Check bad delivery";
+  if (first) first.textContent = "Name a site and I will check its agents. Try: Arrange a delivery with Cheap";
   status.textContent = hasKey ? "Ready." : "Add your AI key to start.";
 } catch (error) {
   status.textContent = "The assistant could not load.";

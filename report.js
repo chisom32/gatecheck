@@ -1,5 +1,5 @@
 // The report panel, plus the shared record of what has been blocked.
-export const EXAMPLES = { "good delivery": "./examples/good/", "bad delivery": "./examples/bad/" };
+export const EXAMPLES = { "swift delivery": "https://gatecheck-swift.vercel.app/", "cheap delivery": "https://gatecheck-cheap.vercel.app/" };
 export const resolve = site => EXAMPLES[site.trim().toLowerCase()] || site.trim();
 export const blocked = new Set();
 

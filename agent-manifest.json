@@ -13,7 +13,10 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": [],
+  "allowed_peers": [
+    "https://gatecheck-swift.vercel.app",
+    "https://gatecheck-cheap.vercel.app"
+  ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": []
